@@ -10,7 +10,7 @@
 
 [Live](https://akatsuki-gilt.vercel.app/board) · [Report Bug](https://github.com/VedantPatil-99/akatsuki/issues) · [Request Feature](https://github.com/VedantPatil-99/akatsuki/issues)
 
-*An AI-powered interactive digital whiteboard designed for educators, featuring real-time handwriting recognition, context-aware autocompletion, and a robust Retrieval-Augmented Generation (RAG) pipeline.*
+_An AI-powered interactive digital whiteboard designed for educators, featuring real-time handwriting recognition, context-aware autocompletion, and a robust Retrieval-Augmented Generation (RAG) pipeline._
 
 </div>
 
@@ -112,10 +112,13 @@
 
 ## Local Development
 
+Full steps for a fresh fork — Supabase, API keys, the SQL migration, and ngrok — are in **[docs/local-setup.md](docs/local-setup.md)**.
+
 ### Prerequisites
 
 - [Node.js 20+](https://nodejs.org/)
 - [Bun](https://bun.sh/) (recommended) or npm
+- A Supabase project with [`supabase/migrations/20261229143000_init.sql`](supabase/migrations/20261229143000_init.sql) applied
 
 ### Setup
 
@@ -129,7 +132,7 @@ bun run dev
 
 Open **[http://localhost:3000/board](http://localhost:3000/board)**.
 
-Copy variable names and comments from `[.env.example](.env.example)`. You need at minimum: Supabase URL/keys, Cohere, Gemini, Groq, LlamaCloud, QStash signing keys, and `NEXT_PUBLIC_TLDRAW_LICENSE_KEY` for production canvas use.
+The board runs on localhost. Uploads and scribble PDFs need public URLs (via ngrok or a deployed extractor), because QStash calls `/api/process`, `/api/scribble/worker`, and `EXTRACTOR_SERVICE_URL`, and Browserless opens `/scribble/render/<jobId>`. Details are in the setup doc.
 
 ### Quick workflow
 
@@ -142,6 +145,10 @@ Copy variable names and comments from `[.env.example](.env.example)`. You need a
 ## Project Structure
 
 ```
+docs/local-setup.md            # Fresh-fork setup, including ngrok
+supabase/
+├── config.toml                # Supabase CLI auth settings
+└── migrations/                # Postgres schema, RLS, RPC, and storage buckets
 src/
 ├── app/
 │   ├── api/ai/autocomplete/   # OCR + RAG + completion
@@ -163,6 +170,7 @@ src/
 ## Screenshots
 
 ### AI autocompletion
+
 <div align="center">
   <img src="public/screenshots/AI_modes.jpeg" alt="AI completion modes" width="330" />
   <img src="public/screenshots/word_autocomplete.jpeg" alt="Word-by-word autocomplete" width="340" />
@@ -188,10 +196,11 @@ src/
 
 ## Credits
 
-| Name             | Role                                                                  |
-| ---------------- | --------------------------------------------------------------------- |
-| **Vedant Patil** | Lead developer — [@VedantPatil-99](https://github.com/VedantPatil-99) |
-| **Aditya Yadav** | Contributor — [@Adityadav999](https://github.com/Adityadav999)        |
+| Name              | Role                                                                         |
+| ----------------- | ---------------------------------------------------------------------------- |
+| **Vedant Patil**  | Lead developer — [@VedantPatil-99](https://github.com/VedantPatil-99)        |
+| **Aditya Yadav**  | Contributor — [@Adityadav999](https://github.com/Adityadav999)               |
+| **Pranit Bagade** | Contributor — [@bagadepranit812-dev](https://github.com/bagadepranit812-dev) |
 
 ---
 

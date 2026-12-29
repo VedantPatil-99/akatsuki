@@ -1,0 +1,5 @@
+project_id = "akatsuki"
+
+[auth]
+enable_anonymous_sign_ins = true
+enable_manual_linking = true

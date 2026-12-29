@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   serverExternalPackages: ["puppeteer-core"],
+  // Hostname only, no scheme. Replace with the ngrok host while tunneling `next dev`.
   allowedDevOrigins: ["unwanted-blanching-coroner.ngrok-free.dev"],
   experimental: {
     // This forces Next.js to only bundle the specific icons you use
